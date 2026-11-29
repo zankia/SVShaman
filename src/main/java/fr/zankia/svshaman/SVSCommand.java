@@ -14,14 +14,10 @@ public class SVSCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        switch (label.toLowerCase()) {
-            case "svs":
-            case "svshaman":
-                return svshamanCommand(sender, args);
-
-            default:
-                return false;
-        }
+        return switch (label.toLowerCase()) {
+            case "svs", "svshaman" -> svshamanCommand(sender, args);
+            default -> false;
+        };
     }
 
     private boolean svshamanCommand(CommandSender sender, String[] args) {

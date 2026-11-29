@@ -8,11 +8,6 @@ import java.util.Objects;
 public class SVShaman extends JavaPlugin {
 
     @Override
-    public void onLoad() {
-        super.onLoad();
-    }
-
-    @Override
     public void onEnable() {
         ChatService.init(this);
         saveDefaultConfig();

@@ -6,11 +6,13 @@ public class SVEffect {
     private final int duration;
     private final int amplifier;
     private final long timeout;
+    private final float probability;
 
-    public SVEffect(Map<String, Integer> properties) {
-        this.duration = properties.get("duration") * 20;
-        this.amplifier = properties.get("amplifier") - 1;
-        this.timeout = properties.get("timeout") * 20L;
+    public SVEffect(Map<String, ?> properties) {
+        this.duration = ((int) properties.get("duration")) * 20;
+        this.amplifier = ((int) properties.get("amplifier")) - 1;
+        this.timeout = ((int) properties.get("timeout")) * 20L;
+        this.probability = properties.containsKey("probability") ? (float) properties.get("probability") : 1f;
     }
 
     public int getDuration() {
@@ -23,5 +25,9 @@ public class SVEffect {
 
     public long getTimeout() {
         return timeout;
+    }
+
+    public float getProbability() {
+        return probability;
     }
 }

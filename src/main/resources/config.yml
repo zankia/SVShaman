@@ -1,6 +1,6 @@
 prefix: "[&aSVShaman&f] "
 effects:
-    GRASS:
+    SHORT_GRASS:
     - speed:
         duration: 15
         amplifier: 3
@@ -18,6 +18,11 @@ effects:
         amplifier: 1
         timeout: 13
     - hunger:
+          duration: 20
+          amplifier: 1
+          timeout: 18
+    - wither:
         duration: 20
-        amplifier: 1
+        amplifier: 100
         timeout: 18
+        probability: 0.1
